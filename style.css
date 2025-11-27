@@ -1,0 +1,403 @@
+/*
+  Allgemeine Layout‑Regeln für die Volumen‑App.
+  Das Ziel ist eine aufgeräumte Benutzeroberfläche, die auf einem iPad gut aussieht.
+  Die Farben sind pastellig und beruhigend. Die Knöpfe bekommen einen 3‑D‑Look
+  durch Schatten und verändern sich beim Antippen leicht, um ein physisches Feedback
+  zu simulieren.
+*/
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: sans-serif;
+  /*
+    Setzen Sie eine transparente pastellgrüne Farbe und legen Sie das IGS‑Logo
+    als Hintergrundbild hinter alle Seiten. Durch die halbtransparente
+    Hintergrundfarbe bleibt das Logo im Hintergrund sichtbar, während der
+    Inhalt weiterhin gut lesbar bleibt.  Die Transparenz wird hier nicht
+    über rgba direkt auf den Hintergrund gelegt, sondern über einen
+    Pseudo‑Layer (siehe weiter unten), sodass sich der Farbton über die
+    Hintergrundgrafik legt.
+  */
+  /* Die Farbe der Schrift im gesamten Dokument wird auf tiefes Schwarz gesetzt,
+     damit Texte in allen Stationen gut lesbar sind. Wir verzichten hier auf
+     eine Hintergrundfarbe – diese wird über separate Layer (siehe body::before
+     und body::after) erzeugt. */
+  background-color: transparent;
+  color: #000;
+  /* Erhöhe die Grundschriftgröße erneut um 20 % gegenüber der bisherigen Version */
+  /* Vorher war 120 %, jetzt 144 % (1.2 * 1.2) für noch bessere Lesbarkeit */
+  font-size: 144%;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/*
+  Die Struktur des Hintergrundes wird über zwei pseudo‑Elemente realisiert.
+  Zuerst wird das IGS‑Logo leicht transparent angezeigt (body::before),
+  darüber kommt eine halbtransparente grüne Fläche (body::after). Der
+  eigentliche Seiteninhalt steht darüber. Durch diese Anordnung scheint
+  das IGS‑Logo nur dezent durch den grünen Hintergrund hindurch.
+*/
+body {
+  position: relative;
+}
+
+/* IGS‑Logo Ebene */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('igs.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  /* Das IGS‑Logo wird deutlich transparenter, sodass es dezent
+     im Hintergrund wahrgenommen wird. Eine geringere Opazität
+     sorgt dafür, dass die darüberliegende grüne Fläche dominanter
+     erscheint und das Logo weniger markant durchscheint. */
+  opacity: 0.35;
+  z-index: -2;
+}
+
+/* Grünes Overlay über dem Logo */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Halbtransparente grüne Fläche über dem Logo. Durch die höhere
+     Deckkraft (0.9) wirkt der Hintergrund homogener grün und das
+     darunterliegende Logo schimmert nur noch leicht durch. */
+  background-color: rgba(216, 243, 220, 0.75);
+  z-index: -1;
+}
+
+
+/* Gemeinsame Eigenschaften für große Knöpfe auf der Startseite sowie Antwortknöpfe */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  margin: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+  background-color: #fff;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 6px 0 #b5b5b5, 0 8px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b5b5b5, 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Besonderheit: roter Knopf für Hilfe und zurück */
+.btn-help {
+  background-color: #e63946;
+  color: #fff;
+  box-shadow: 0 6px 0 #b22234, 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.btn-help:active {
+  box-shadow: 0 2px 0 #b22234, 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Layout der Startseite */
+.start-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-gap: 1rem;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+}
+
+.start-btn {
+  font-size: 1.4rem;
+  padding: 2rem 1rem;
+}
+
+/*
+  Anpassungen für kleinere Bildschirme (z. B. Smartphones). Die Buttons
+  werden etwas kleiner, damit sie auf kleinen Displays nebeneinander
+  dargestellt werden können. Außerdem wird die Grundschrift etwas
+  verkleinert, um die Lesbarkeit zu verbessern, ohne dass Inhalte
+  abgeschnitten werden.
+*/
+@media (max-width: 600px) {
+  html, body {
+    font-size: 120%;
+  }
+  .start-btn {
+    font-size: 1.1rem;
+    padding: 1.2rem 0.8rem;
+  }
+  .calc-display {
+    font-size: 1.6rem;
+    min-height: 2.4rem;
+  }
+  .calc-buttons .btn {
+    padding: 0.8rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Überschriften */
+h1, h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+  /* Sämtliche Überschriften sollen gut lesbar sein und in tiefem Schwarz
+     erscheinen. */
+  color: #000;
+}
+
+/* Allgemeiner Fließtext */
+p {
+  /* Die Texte sollen einen satten Schwarzton haben, damit sie vor
+     dem pastellfarbenen Hintergrund deutlich hervorstechen. */
+  color: #000;
+}
+
+/* Stil für Hilfs‑Pop‑Ups (Modal), wenn es sich um eine Hilfestellung
+   handelt.  Der JS‑Code fügt dem Modal die Klasse `help-modal` hinzu,
+   um diese Variante zu aktivieren. Da das Modal standardmäßig über
+   die ID `modal` gestylt wird, nutzen wir die kombinierte Selektorform
+   `#modal.help-modal`, um die Eigenschaften zu überschreiben. Das
+   Pastellrot unterlegt den Hinweistext, reduziert die Rundungen und
+   begrenzt die Breite, sodass das Modal insgesamt quadratischer wirkt. */
+#modal.help-modal {
+  background-color: #f8d7da !important;
+  color: #000 !important;
+  max-width: 75% !important;
+  border-radius: 0.75rem !important;
+}
+
+/* Container für Antworten (Buttons oder Drag‑Bereich) */
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Taschenrechner */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  /* Umrandung und Hintergrund für den Taschenrechner: gibt ihm eine
+     abgerundete Form und hebt ihn vom Hintergrund ab */
+  border: 2px solid #b5b5b5;
+  border-radius: 1rem;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.calc-display {
+  width: 100%;
+  max-width: 300px;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  /* Größeres Display für eine bessere Ablesbarkeit */
+  min-height: 3.2rem;
+  font-size: 2rem;
+  text-align: right;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.2);
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 0.5rem;
+  max-width: 300px;
+}
+
+.calc-buttons .btn {
+  padding: 1.2rem;
+  font-size: 1.4rem;
+}
+
+/* Drag‑and‑drop Kreise */
+.reorder-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+  gap: 1rem;
+  min-height: 120px;
+}
+
+.circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #ccc;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+.circle:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.circle.blau { background-color: #61a5c2; }
+.circle.grün { background-color: #99d98c; }
+.circle.gelb { background-color: #fdd85d; }
+
+/* Hervorhebung eines ausgewählten Kreises beim Tippen (für Drag‑Alternativmodus) */
+.circle.selected {
+  /* Eine deutliche Umrandung, um die Auswahl zu kennzeichnen */
+  outline: 4px solid #e63946;
+  outline-offset: 2px;
+}
+
+/* Pop‑up Modal */
+#modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#modal {
+  background-color: #fff;
+  border-radius: 1rem;
+  max-width: 90%;
+  padding: 2rem;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+/* Größere Schriftgrößen im Erfolgsmodal */
+#modal h2 {
+  font-size: 2.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+#modal p {
+  font-size: 1.4rem;
+  margin: 0.5rem 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.8rem;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-close:hover {
+  color: #222;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Graustufen‑Effekt bei falscher Lösung. Über eine Klasse wird der Filter langsam aktiviert. */
+body.grayscale {
+  filter: grayscale(1);
+  transition: filter 1s ease;
+}
+/* Elemente, die nicht graustufig werden sollen (z.B. das rote X und Modals) */
+.feedback,
+#modal {
+  filter: none !important;
+}
+
+/* Rotes Fehler‑Modal. Ähnlich wie das Hilfs‑Modal, aber mit rotem Hintergrund. */
+#modal.failure-modal {
+  background-color: #f8d7da !important;
+  color: #000 !important;
+  max-width: 75% !important;
+  border-radius: 0.75rem !important;
+}
+
+/* Modal-Fenster bei Erfolg. Wir verstecken das Schließen-Kreuz analog zur Fehlervariante */
+#modal.success-modal .modal-close,
+#modal.failure-modal .modal-close {
+  display: none !important;
+}
+
+/* Roter Hinweis‑Text oder X */
+/* Für falsche Antworten wird ein großes rotes X als Overlay eingeblendet. Durch die
+   feste Position ist es immer sichtbar, unabhängig von der Seitenlänge. */
+.feedback {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 6rem;
+  color: #e63946;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3000;
+  transition: opacity 0.5s ease;
+}
+
+.feedback.visible {
+  opacity: 1;
+}
+
+/* Zurück‑Button Positionierung */
+.back-btn {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 500;
+}
+
+/* Konfetti Effekt */
+.confetti-piece {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}

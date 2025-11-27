@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volumen‑Stationen</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Bring in a tiny confetti library from a CDN. It draws colourful particles on a canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.min.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- The help modal lives outside of the root so it can be displayed on top of everything -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal" class="modal">
+        <span id="modal-close" class="modal-close">×</span>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
